@@ -1,0 +1,16 @@
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\bin\Debug\net9.0-windows\projet_phase_1.exe
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\bin\Debug\net9.0-windows\projet_phase_1.deps.json
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\bin\Debug\net9.0-windows\projet_phase_1.runtimeconfig.json
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\bin\Debug\net9.0-windows\projet_phase_1.dll
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\bin\Debug\net9.0-windows\projet_phase_1.pdb
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.Form1.resources
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.vbproj.GenerateResource.cache
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.AssemblyInfoInputs.cache
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.AssemblyInfo.vb
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.vbproj.CoreCompileInputs.cache
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.dll
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\refint\projet_phase_1.dll
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.pdb
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\projet_phase_1.genruntimeconfig.cache
+C:\Users\Ultra Tech\Documents\projets\projet_phase_1\obj\Debug\net9.0-windows\ref\projet_phase_1.dll
