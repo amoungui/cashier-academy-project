@@ -174,7 +174,8 @@
                         ' Si une correspondance est trouvée, on peut marquer la ligne
                         ' (par exemple, en mettant une couleur de fond)
                         row.DefaultCellStyle.BackColor = Color.Yellow
-
+                        DataGridView1.DataSource = GetRowProducts(row)
+                        DataGridView1.Refresh()
                         ' Sort de la boucle des cellules car la ligne est déjà trouvée
                         Exit For
                     Else
