@@ -48,6 +48,7 @@ Partial Class Form1
         DataGridView1 = New DataGridView()
         txt_search = New TextBox()
         Label9 = New Label()
+        btn_search = New Button()
         CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -269,11 +270,21 @@ Partial Class Form1
         Label9.TabIndex = 24
         Label9.Text = "Search"
         ' 
+        ' btn_search
+        ' 
+        btn_search.Location = New Point(922, 48)
+        btn_search.Name = "btn_search"
+        btn_search.Size = New Size(94, 29)
+        btn_search.TabIndex = 25
+        btn_search.Text = "Search"
+        btn_search.UseVisualStyleBackColor = True
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1376, 878)
+        ClientSize = New Size(1544, 878)
+        Controls.Add(btn_search)
         Controls.Add(Label9)
         Controls.Add(txt_search)
         Controls.Add(DataGridView1)
@@ -332,5 +343,6 @@ Partial Class Form1
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents txt_search As TextBox
     Friend WithEvents Label9 As Label
+    Friend WithEvents btn_search As Button
 
 End Class

@@ -33,8 +33,22 @@
             MessageBox.Show($"product No: {Product("ProductNo").ToString()} \n Product name: {Product("ProductName").ToString()}")
         Next
     End Sub
-    ' Fonction de rafraîchissement (méthode fournie pour assurer le résultat) 
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellClick
+        indexSelectionne = e.RowIndex
+        If indexSelectionne >= 0 AndAlso indexSelectionne < Products.Count Then
+            Dim selectedProduct = Products(indexSelectionne)
+            txt_product_number.Text = selectedProduct("ProductNo").ToString()
+            txt_product_name.Text = selectedProduct("ProductName").ToString()
+            txt_product_price.Text = selectedProduct("ProductPrice").ToString()
+            RichTextBox_description.Text = selectedProduct("ProductDescription").ToString()
+            txt_product_image.Text = selectedProduct("ProductImage").ToString()
+            ComboBox_product_qty.Text = selectedProduct("ProductCategory").ToString()
+            txt_product_quantity.Text = selectedProduct("ProductQuantity").ToString()
+            CheckBox_available.Checked = Convert.ToBoolean(selectedProduct("Available"))
+        End If
+    End Sub
 
+    ' Fonction de rafraîchissement (méthode fournie pour assurer le résultat) 
     Private Sub RafraichirDataGrid()
         ' création d'un objet datatable
         Dim table As New DataTable()
@@ -97,6 +111,7 @@
 
     Private Sub btn_save_Click(sender As Object, e As EventArgs) Handles btn_save.Click
         Dim Product As New Dictionary(Of String, Object)
+        ' définition des attributs du produit
         Product("ProductNo") = txt_product_number.Text
         Product("ProductName") = txt_product_name.Text
         Product("ProductPrice") = txt_product_price.Text
@@ -109,22 +124,6 @@
         Products.Add(Product)
         RafraichirDataGrid()
         MessageBox.Show("Product saved succesfully")
-    End Sub
-
-    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellClick
-        indexSelectionne = e.RowIndex
-        If indexSelectionne >= 0 AndAlso indexSelectionne < Products.Count Then
-            Dim selectedProduct = Products(indexSelectionne)
-            txt_product_number.Text = selectedProduct("ProductNo").ToString()
-            txt_product_name.Text = selectedProduct("ProductName").ToString()
-            txt_product_price.Text = selectedProduct("ProductPrice").ToString()
-            RichTextBox_description.Text = selectedProduct("ProductDescription").ToString()
-            txt_product_image.Text = selectedProduct("ProductImage").ToString()
-            ComboBox_product_qty.Text = selectedProduct("ProductCategory").ToString()
-            txt_product_quantity.Text = selectedProduct("ProductQuantity").ToString()
-            CheckBox_available.Checked = Convert.ToBoolean(selectedProduct("Available"))
-        End If
-
     End Sub
 
     Private Sub btn_update_Click(sender As Object, e As EventArgs) Handles btn_update.Click
@@ -155,4 +154,68 @@
             MessageBox.Show("Please select a product to delete")
         End If
     End Sub
+
+    Private Sub btn_search_Click(sender As Object, e As EventArgs) Handles btn_search.Click
+        Dim table As New DataTable()
+        Dim newTable As New DataTable()
+        table = DataGridView1.DataSource ' Récupère la source de données actuelle du DataGridView
+
+        ' Récupère le texte à rechercher (en ignorant la casse)
+        Dim texteRecherche As String = txt_search.Text.Trim().ToLower()
+
+        ' Parcourt chaque ligne du DataGridView
+        For Each row As DataGridViewRow In DataGridView1.Rows
+            ' Vérifie si la ligne n'est pas une ligne d'en-tête ou une ligne vide
+            If Not row.IsNewRow Then
+                ' Parcourt chaque cellule de la ligne
+                For Each cell As DataGridViewCell In row.Cells
+                    ' Vérifie si le texte de la cellule contient le terme recherché
+                    If cell.Value IsNot Nothing AndAlso cell.Value.ToString().ToLower().Contains(texteRecherche) Then
+                        ' Si une correspondance est trouvée, on peut marquer la ligne
+                        ' (par exemple, en mettant une couleur de fond)
+                        row.DefaultCellStyle.BackColor = Color.Yellow
+
+                        ' Sort de la boucle des cellules car la ligne est déjà trouvée
+                        Exit For
+                    Else
+                        ' Si la recherche est annulée ou qu'aucune correspondance n'est trouvée
+                        ' dans cette ligne, on remet la couleur par défaut
+                        row.DefaultCellStyle.BackColor = DataGridView1.DefaultCellStyle.BackColor
+                    End If
+                Next
+            End If
+        Next
+        If texteRecherche = "" Then
+            DataGridView1.DataSource = table
+            DataGridView1.Refresh()
+        End If
+    End Sub
+
+    Function GetRowProducts(row As DataGridViewRow) As DataTable
+        Dim table As New DataTable()
+        ' ajout des colonnes dans l'objet datatable
+        table.Columns.Add("ProductNo", GetType(String))
+        table.Columns.Add("ProductName", GetType(String))
+        table.Columns.Add("ProductPrice", GetType(String))
+        table.Columns.Add("ProductDescription", GetType(String))
+        table.Columns.Add("ProductImage", GetType(String))
+        table.Columns.Add("ProductCategory", GetType(String))
+        table.Columns.Add("ProductQuantity", GetType(Integer))
+        table.Columns.Add("DateAdded", GetType(DateTime))
+        table.Columns.Add("Available", GetType(Boolean))
+
+        ' ajout des lignes dans l'objet datatable
+        table.Rows.Add(
+            row.Cells("ProductNo").Value,
+            row.Cells("ProductName").Value,
+            row.Cells("ProductPrice").Value,
+            row.Cells("ProductDescription").Value,
+            row.Cells("ProductImage").Value,
+            row.Cells("ProductCategory").Value,
+            row.Cells("ProductQuantity").Value,
+            row.Cells("DateAdded").Value,
+            row.Cells("Available").Value
+        )
+        Return table
+    End Function
 End Class
